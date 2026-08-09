@@ -1,7 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-results/raw/*.csv
-results/figures/*.png
-.ipynb_checkpoints/ns-allinone-3.40/
-*.tar.bz2
