@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 results/raw/*.csv
 results/figures/*.png
-.ipynb_checkpoints/
+.ipynb_checkpoints/ns-allinone-3.40/
+*.tar.bz2
