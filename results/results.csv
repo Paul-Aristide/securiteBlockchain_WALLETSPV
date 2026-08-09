@@ -1,0 +1,21 @@
+adverse_occupancy_rate,mean_vulnerability_window_s,n_vulnerability_windows,mean_reconstitution_time_s,eclipse_events,scenario,scenario_label,k_slots,r_addresses,repetition
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,0
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,1
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,2
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,3
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,4
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,0
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,1
+0.2580432952809034,10.0,2,10.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,2
+0.006964731101774034,33.0,1,33.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,3
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,4
+0.5906816334540749,21.5,4,21.5,0,4g_vehicular,4G véhicule (>30 km/h),8,6,0
+0.3601448250292179,13.5,2,13.5,0,4g_vehicular,4G véhicule (>30 km/h),8,6,1
+0.739005973751472,28.8,5,28.8,0,4g_vehicular,4G véhicule (>30 km/h),8,6,2
+0.6355894656262195,32.18769261216448,5,32.18769261216448,0,4g_vehicular,4G véhicule (>30 km/h),8,6,3
+0.616176347337575,53.249757986015084,4,53.249757986015084,0,4g_vehicular,4G véhicule (>30 km/h),8,6,4
+0.6584322648748999,21.349529316363384,5,21.349529316363384,0,degraded_signal,Zone signal dégradé,8,6,0
+0.5204761746678443,18.818375984057774,5,18.818375984057774,0,degraded_signal,Zone signal dégradé,8,6,1
+0.7426916482427891,18.4,5,18.4,0,degraded_signal,Zone signal dégradé,8,6,2
+0.6314899197682989,19.00398620235353,4,19.00398620235353,0,degraded_signal,Zone signal dégradé,8,6,3
+0.6577060259496227,16.759580941514855,4,16.759580941514855,0,degraded_signal,Zone signal dégradé,8,6,4

@@ -1,0 +1,161 @@
+adverse_occupancy_rate,mean_vulnerability_window_s,n_vulnerability_windows,mean_reconstitution_time_s,eclipse_events,scenario,scenario_label,k_slots,r_addresses,repetition
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,0
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,1
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,2
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,3
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,4
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,5
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,6
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,7
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,8
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,4,9
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,0
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,1
+0.01196552735616759,12.0,1,12.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,2
+0.008172377705230365,45.0,1,45.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,3
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,4
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,5
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,6
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,7
+0.02959896605710443,45.0,1,45.0,0,4g_pedestrian,4G piéton (<5 km/h),8,4,8
+0.2533135075568538,42.5,2,42.5,0,4g_pedestrian,4G piéton (<5 km/h),8,4,9
+0.4029047818202955,44.75,4,44.75,0,4g_vehicular,4G véhicule (>30 km/h),8,4,0
+0.19596465001460817,45.0,2,45.0,0,4g_vehicular,4G véhicule (>30 km/h),8,4,1
+0.499805337537827,46.4,5,46.4,0,4g_vehicular,4G véhicule (>30 km/h),8,4,2
+0.32597325687758,31.333333333333332,3,31.333333333333332,0,4g_vehicular,4G véhicule (>30 km/h),8,4,3
+0.0795171213196185,75.0,1,75.0,0,4g_vehicular,4G véhicule (>30 km/h),8,4,4
+0.14970408541453728,42.5,2,42.5,0,4g_vehicular,4G véhicule (>30 km/h),8,4,5
+0.38597749208524407,31.239309263734867,4,31.239309263734867,0,4g_vehicular,4G véhicule (>30 km/h),8,4,6
+0.24991483656898422,41.63264143252187,3,41.63264143252187,0,4g_vehicular,4G véhicule (>30 km/h),8,4,7
+0.4872308632677053,51.0,5,51.0,0,4g_vehicular,4G véhicule (>30 km/h),8,4,8
+0.47811935677292916,45.0,3,45.0,0,4g_vehicular,4G véhicule (>30 km/h),8,4,9
+0.435734004187327,44.25432222246568,7,44.25432222246568,0,degraded_signal,Zone signal dégradé,8,4,0
+0.31231194153404257,36.135351489592686,6,36.135351489592686,0,degraded_signal,Zone signal dégradé,8,4,1
+0.4996957117632939,30.29204232211244,5,30.29204232211244,0,degraded_signal,Zone signal dégradé,8,4,2
+0.4451160660024056,31.7131961656234,6,31.7131961656234,0,degraded_signal,Zone signal dégradé,8,4,3
+0.3718692375738454,51.77751394577168,5,51.77751394577168,0,degraded_signal,Zone signal dégradé,8,4,4
+0.34701318432821876,61.333333333333336,3,61.333333333333336,0,degraded_signal,Zone signal dégradé,8,4,5
+0.41934583576102874,27.983755657312727,4,27.983755657312727,0,degraded_signal,Zone signal dégradé,8,4,6
+0.3876676150446313,39.29052440261894,5,39.29052440261894,0,degraded_signal,Zone signal dégradé,8,4,7
+0.49495774122450786,44.95723164322743,7,44.95723164322743,0,degraded_signal,Zone signal dégradé,8,4,8
+0.48532586103990843,27.05818963157515,3,27.05818963157515,0,degraded_signal,Zone signal dégradé,8,4,9
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,0
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,1
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,2
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,3
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,4
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,5
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,6
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,7
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,8
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,6,9
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,0
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,1
+0.2580432952809034,10.0,2,10.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,2
+0.006964731101774034,33.0,1,33.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,3
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,4
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,5
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,6
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,7
+0.015451602241993599,25.0,1,25.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,8
+0.01493058986081447,24.0,1,24.0,0,4g_pedestrian,4G piéton (<5 km/h),8,6,9
+0.5906816334540749,21.5,4,21.5,0,4g_vehicular,4G véhicule (>30 km/h),8,6,0
+0.3601448250292179,13.5,2,13.5,0,4g_vehicular,4G véhicule (>30 km/h),8,6,1
+0.739005973751472,28.8,5,28.8,0,4g_vehicular,4G véhicule (>30 km/h),8,6,2
+0.6355894656262195,32.18769261216448,5,32.18769261216448,0,4g_vehicular,4G véhicule (>30 km/h),8,6,3
+0.616176347337575,53.249757986015084,4,53.249757986015084,0,4g_vehicular,4G véhicule (>30 km/h),8,6,4
+0.12621717781311823,24.5,2,24.5,0,4g_vehicular,4G véhicule (>30 km/h),8,6,5
+0.5732470675631316,16.833333333333332,6,16.833333333333332,0,4g_vehicular,4G véhicule (>30 km/h),8,6,6
+0.013543147753172786,25.0,1,25.0,0,4g_vehicular,4G véhicule (>30 km/h),8,6,7
+0.6341437701440256,16.0,2,16.0,0,4g_vehicular,4G véhicule (>30 km/h),8,6,8
+0.6955278641600985,17.0,4,17.0,0,4g_vehicular,4G véhicule (>30 km/h),8,6,9
+0.6584322648748999,21.349529316363384,5,21.349529316363384,0,degraded_signal,Zone signal dégradé,8,6,0
+0.5204761746678443,18.818375984057774,5,18.818375984057774,0,degraded_signal,Zone signal dégradé,8,6,1
+0.7426916482427891,18.4,5,18.4,0,degraded_signal,Zone signal dégradé,8,6,2
+0.6314899197682989,19.00398620235353,4,19.00398620235353,0,degraded_signal,Zone signal dégradé,8,6,3
+0.6577060259496227,16.759580941514855,4,16.759580941514855,0,degraded_signal,Zone signal dégradé,8,6,4
+0.47206638258849554,16.318040844363168,4,16.318040844363168,0,degraded_signal,Zone signal dégradé,8,6,5
+0.6158056741615154,20.244128133545743,4,20.244128133545743,0,degraded_signal,Zone signal dégradé,8,6,6
+0.5023960760628878,26.159920806491186,3,26.159920806491186,0,degraded_signal,Zone signal dégradé,8,6,7
+0.7305273455022282,24.999999999999954,5,24.999999999999954,0,degraded_signal,Zone signal dégradé,8,6,8
+0.7288914064640962,18.651378865988434,5,18.651378865988434,0,degraded_signal,Zone signal dégradé,8,6,9
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,0
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,1
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,2
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,3
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,4
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,5
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,6
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,7
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,8
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,8,9
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,0
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,1
+0.6144979964709825,8.0,2,8.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,2
+0.0010792681876373666,6.0,1,6.0,1,4g_pedestrian,4G piéton (<5 km/h),8,8,3
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,4
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,5
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,6
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,7
+0.0028658111411167795,8.0,1,8.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,8
+0.5863309605844916,9.0,2,9.0,0,4g_pedestrian,4G piéton (<5 km/h),8,8,9
+0.003421380877024274,5.0,1,5.0,1,4g_vehicular,4G véhicule (>30 km/h),8,8,0
+0.25741036489878605,7.5,2,7.5,0,4g_vehicular,4G véhicule (>30 km/h),8,8,1
+0.06072985711245484,8.0,1,8.0,1,4g_vehicular,4G véhicule (>30 km/h),8,8,2
+0.005593406142947658,10.0,1,10.0,0,4g_vehicular,4G véhicule (>30 km/h),8,8,3
+0.6592192612678389,7.452083622923055,2,7.452083622923055,0,4g_vehicular,4G véhicule (>30 km/h),8,8,4
+0.10289361395942674,9.0,2,9.0,2,4g_vehicular,4G véhicule (>30 km/h),8,8,5
+0.005112171278907623,8.0,1,8.0,0,4g_vehicular,4G véhicule (>30 km/h),8,8,6
+0.4177551491705132,6.666666666666667,3,6.666666666666667,2,4g_vehicular,4G véhicule (>30 km/h),8,8,7
+0.8922421918865521,7.287592596457898,6,7.287592596457898,4,4g_vehicular,4G véhicule (>30 km/h),8,8,8
+0.8906016896929408,8.0,4,8.0,2,4g_vehicular,4G véhicule (>30 km/h),8,8,9
+0.7707454648344397,17.761184686759215,5,17.761184686759215,2,degraded_signal,Zone signal dégradé,8,8,0
+0.4795416955301859,9.794058875270958,5,9.794058875270958,4,degraded_signal,Zone signal dégradé,8,8,1
+0.9335343180024067,7.8441349941447625,6,7.8441349941447625,3,degraded_signal,Zone signal dégradé,8,8,2
+0.7653743767198742,5.0,3,5.0,0,degraded_signal,Zone signal dégradé,8,8,3
+0.6878842204751668,8.968268331606396,4,8.968268331606396,1,degraded_signal,Zone signal dégradé,8,8,4
+0.5642747594541195,5.4533623886987925,8,5.4533623886987925,6,degraded_signal,Zone signal dégradé,8,8,5
+0.7380894547105953,13.992170844727658,3,13.992170844727658,2,degraded_signal,Zone signal dégradé,8,8,6
+0.7282672746666551,20.042154770799407,9,20.042154770799407,5,degraded_signal,Zone signal dégradé,8,8,7
+0.8007122979319369,13.680172280416343,8,13.680172280416343,5,degraded_signal,Zone signal dégradé,8,8,8
+0.8650603146944376,7.814223582485543,4,7.814223582485543,1,degraded_signal,Zone signal dégradé,8,8,9
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,0
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,1
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,2
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,3
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,4
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,5
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,6
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,7
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,8
+0.0,0.0,0,0.0,0,wired,Référence filaire,8,10,9
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,0
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,1
+0.6144979964709825,8.0,2,8.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,2
+0.0010792681876373666,6.0,1,6.0,1,4g_pedestrian,4G piéton (<5 km/h),8,10,3
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,4
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,5
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,6
+0.0,0.0,0,0.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,7
+0.0028658111411167795,8.0,1,8.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,8
+0.5863309605844916,9.0,2,9.0,0,4g_pedestrian,4G piéton (<5 km/h),8,10,9
+0.003421380877024274,5.0,1,5.0,1,4g_vehicular,4G véhicule (>30 km/h),8,10,0
+0.25741036489878605,7.5,2,7.5,0,4g_vehicular,4G véhicule (>30 km/h),8,10,1
+0.06072985711245484,8.0,1,8.0,1,4g_vehicular,4G véhicule (>30 km/h),8,10,2
+0.005593406142947658,10.0,1,10.0,0,4g_vehicular,4G véhicule (>30 km/h),8,10,3
+0.6592192612678389,7.452083622923055,2,7.452083622923055,0,4g_vehicular,4G véhicule (>30 km/h),8,10,4
+0.10289361395942674,9.0,2,9.0,2,4g_vehicular,4G véhicule (>30 km/h),8,10,5
+0.005112171278907623,8.0,1,8.0,0,4g_vehicular,4G véhicule (>30 km/h),8,10,6
+0.4177551491705132,6.666666666666667,3,6.666666666666667,2,4g_vehicular,4G véhicule (>30 km/h),8,10,7
+0.8922421918865521,7.287592596457898,6,7.287592596457898,4,4g_vehicular,4G véhicule (>30 km/h),8,10,8
+0.8906016896929408,8.0,4,8.0,2,4g_vehicular,4G véhicule (>30 km/h),8,10,9
+0.7707454648344397,17.761184686759215,5,17.761184686759215,2,degraded_signal,Zone signal dégradé,8,10,0
+0.4795416955301859,9.794058875270958,5,9.794058875270958,4,degraded_signal,Zone signal dégradé,8,10,1
+0.9335343180024067,7.8441349941447625,6,7.8441349941447625,3,degraded_signal,Zone signal dégradé,8,10,2
+0.7653743767198742,5.0,3,5.0,0,degraded_signal,Zone signal dégradé,8,10,3
+0.6878842204751668,8.968268331606396,4,8.968268331606396,1,degraded_signal,Zone signal dégradé,8,10,4
+0.5642747594541195,5.4533623886987925,8,5.4533623886987925,6,degraded_signal,Zone signal dégradé,8,10,5
+0.7380894547105953,13.992170844727658,3,13.992170844727658,2,degraded_signal,Zone signal dégradé,8,10,6
+0.7282672746666551,20.042154770799407,9,20.042154770799407,5,degraded_signal,Zone signal dégradé,8,10,7
+0.8007122979319369,13.680172280416343,8,13.680172280416343,5,degraded_signal,Zone signal dégradé,8,10,8
+0.8650603146944376,7.814223582485543,4,7.814223582485543,1,degraded_signal,Zone signal dégradé,8,10,9
