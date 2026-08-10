@@ -41,6 +41,7 @@ class ScenarioConfig:
     mean_reconnect_time: float      # temps moyen de reconnexion (s)
     mobility_speed: float           # vitesse de déplacement du mobile (m/s)
     mobility_amplitude: float       # amplitude du mouvement (m)
+    visual_rate_scale: float = 1.0 # facteur d'accélération pour la visualisation
 
 
 SCENARIOS = {
@@ -52,33 +53,37 @@ SCENARIOS = {
         mean_reconnect_time=0.0,
         mobility_speed=0.0,
         mobility_amplitude=0.0,
+        visual_rate_scale=1.0,
     ),
     "pedestrian": ScenarioConfig(
         name="Piéton (<5 km/h)",
-        disconnect_rate=120.0,
+        disconnect_rate=2.0,
         slots_affected_min=0,
         slots_affected_max=3,
-        mean_reconnect_time=8.0,
+        mean_reconnect_time=3.0,
         mobility_speed=1.4,
         mobility_amplitude=2.0,
+        visual_rate_scale=120.0,
     ),
     "vehicular": ScenarioConfig(
         name="Véhicule (>30 km/h)",
-        disconnect_rate=360.0,
+        disconnect_rate=6.0,
         slots_affected_min=3,
         slots_affected_max=6,
-        mean_reconnect_time=18.0,
+        mean_reconnect_time=5.0,
         mobility_speed=8.33,
         mobility_amplitude=5.0,
+        visual_rate_scale=360.0,
     ),
     "degraded": ScenarioConfig(
         name="Zone instable",
-        disconnect_rate=720.0,
+        disconnect_rate=12.0,
         slots_affected_min=8,
         slots_affected_max=8,
-        mean_reconnect_time=35.0,
+        mean_reconnect_time=8.0,
         mobility_speed=0.0,
         mobility_amplitude=0.3,
+        visual_rate_scale=720.0,
     ),
 }
 
@@ -241,7 +246,9 @@ class World:
         self.pending_reconnect_at = self.time + random.expovariate(
             1.0 / self.scenario.mean_reconnect_time
         )
-        interval = random.expovariate(self.scenario.disconnect_rate / 3600)
+        interval = random.expovariate(
+            self.scenario.disconnect_rate / 3600 * self.scenario.visual_rate_scale
+        )
         self.pending_disconnect_at = self.time + interval
 
     def _finish_reconnect(self):
@@ -311,7 +318,7 @@ def animate_simulation(scenario_key: str, duration_s: float = 120, interval_ms: 
     config = SCENARIOS[scenario_key]
     world = World(scenario=config, seed=0)
     if config.disconnect_rate > 0:
-        world.pending_disconnect_at = random.expovariate(config.disconnect_rate / 3600)
+        world.pending_disconnect_at = random.uniform(0.3, 1.5)
     else:
         world.pending_disconnect_at = float("inf")
 
