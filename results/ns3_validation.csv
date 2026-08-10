@@ -1,3 +1,3 @@
 scenario_label,speed_m_s,log_path,n_handovers_observed,first_handover_s,estimated_rate_per_hour
-pedestrian,1.4,/tmp/out_pedestrian.log,1,536.72,6.68
-vehicular,8.33,/tmp/out_vehicular.log,1,91.2,39.72
+pedestrian,1.4,/workspaces/securiteBlockchain_WALLETSPV/results/ns3_pedestrian.log,1,536.72,6.68
+vehicular,8.33,/workspaces/securiteBlockchain_WALLETSPV/results/ns3_vehicular.log,1,91.2,39.72

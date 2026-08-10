@@ -1,0 +1,17 @@
+# Dossiers de résultats générés et logs temporaires
+results/*.log
+results/*.tmp
+results/*.csv
+results/plots/
+
+# Ignorer les builds NS-3 et les fichiers de cache
+ns3/ns-3-dev/build/
+ns3/ns-3-dev/cmake-cache/
+ns3/ns-3-dev/.lock-ns3_linux_build
+ns3/ns-3-dev/ns3_handover_results.csv
+ns3/ns-3-dev/compile_commands.json
+
+# Ignorer les fichiers temporaires et IDE
+*.swp
+*~
+.vscode/
