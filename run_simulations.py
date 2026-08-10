@@ -42,7 +42,7 @@ def mode_sweep(args):
         cwd=PYTHON_SIM_DIR,
     )
     run(
-        f"python3 plot_results.py --csv {RESULTS_DIR / 'sweep_results.csv'} --outdir {RESULTS_DIR}",
+        f"python3 plot_results.py --csv {RESULTS_DIR / 'sweep_results.csv'} --outdir {RESULTS_DIR / 'metriques'}",
         cwd=PYTHON_SIM_DIR,
     )
     print("Sweep terminé.")

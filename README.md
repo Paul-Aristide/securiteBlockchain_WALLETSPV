@@ -27,8 +27,17 @@ Modélisation et simulation d'une attaque par éclipse sur wallet SPV en réseau
 │   ├── sweep_results.csv      # Résultats du sweep r/K (Python)
 │   ├── experiments.csv        # Campagne multi-scénarios (Python)
 │   ├── ns3_validation.csv     # Résultats validation NS-3
-│   ├── anim_*.gif             # Animations visuelles par scénario
-│   └── *.png                  # Graphiques générés
+│   ├── Demo/                  # Animations GIF par scénario
+│   │   ├── anim_stable.gif
+│   │   ├── anim_pedestrian.gif
+│   │   ├── anim_vehicular.gif
+│   │   └── anim_degraded.gif
+│   └── metriques/             # Graphiques PNG générés
+│       ├── p_eclipse_vs_rk.png
+│       ├── adverse_occupancy_vs_rk.png
+│       ├── vulnerability_window_by_scenario.png
+│       ├── propagation_delay_vs_rk.png
+│       └── detection_rate_vs_rk.png
 └── report/
     └── rapport.md             # Rapport final
 ```
@@ -120,7 +129,7 @@ cd python-sim
 python3 visual_sim.py --scenario degraded --duration 120
 ```
 
-Cela produit dans `results/` :
+Cela produit dans `results/Demo/` :
 - `anim_stable.gif`, `anim_pedestrian.gif`, `anim_vehicular.gif`, `anim_degraded.gif`
 
 **Comportement des 4 scénarios visuels** :
@@ -128,9 +137,9 @@ Cela produit dans `results/` :
 | Scénario | Mobilité | Déconnexions | Reconnexion | Observation visuelle |
 |---|---|---|---|---|
 | `stable` | Aucune | Aucune | N/A | Point SPV immobile, graphe figé, métriques à zéro |
-| `pedestrian` | Lente (1.4 m/s) | 0–3 slots sur 8 | Rapide (~15 s) | Léger mouvement, coupures partielles |
-| `vehicular` | Rapide (8.33 m/s) | 3–6 slots sur 8 | Moyenne (~25 s) | Mouvement ample, coupures plus larges |
-| `degraded` | Nulle (tremblement) | 8 slots systématiques | Lente (~40 s) | Point quasi immobile, coupures totales fréquentes |
+| `pedestrian` | Lente (1.4 m/s) | 0–3 slots sur 8 | Rapide (~8 s) | Léger mouvement, coupures partielles |
+| `vehicular` | Rapide (8.33 m/s) | 3–6 slots sur 8 | Moyenne (~18 s) | Mouvement ample, coupures plus larges |
+| `degraded` | Nulle (tremblement) | 8 slots systématiques | Lente (~35 s) | Point quasi immobile, coupures totales fréquentes |
 
 ### Lancement d'un scénario unique (métriques CSV)
 

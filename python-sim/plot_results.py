@@ -113,7 +113,7 @@ def plot_vulnerability_window(df: pd.DataFrame, outdir: Path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--csv", type=str, default="../results/sweep_results.csv")
-    parser.add_argument("--outdir", type=str, default="../results")
+    parser.add_argument("--outdir", type=str, default="../results/metriques")
     args = parser.parse_args()
 
     df = pd.read_csv(args.csv)

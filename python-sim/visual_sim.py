@@ -55,7 +55,7 @@ SCENARIOS = {
     ),
     "pedestrian": ScenarioConfig(
         name="Piéton (<5 km/h)",
-        disconnect_rate=30.0,
+        disconnect_rate=120.0,
         slots_affected_min=0,
         slots_affected_max=3,
         mean_reconnect_time=8.0,
@@ -64,7 +64,7 @@ SCENARIOS = {
     ),
     "vehicular": ScenarioConfig(
         name="Véhicule (>30 km/h)",
-        disconnect_rate=90.0,
+        disconnect_rate=360.0,
         slots_affected_min=3,
         slots_affected_max=6,
         mean_reconnect_time=18.0,
@@ -73,7 +73,7 @@ SCENARIOS = {
     ),
     "degraded": ScenarioConfig(
         name="Zone instable",
-        disconnect_rate=180.0,
+        disconnect_rate=720.0,
         slots_affected_min=8,
         slots_affected_max=8,
         mean_reconnect_time=35.0,
@@ -207,18 +207,13 @@ class World:
             if self.time >= self.pending_reconnect_at:
                 self._finish_reconnect()
 
-        if self.window_open and not self.in_reconnect:
-            attacker_used = sum(1 for s in self.slots if s == "attacker")
-            if attacker_used < self.n_attacker:
-                free = [i for i, s in enumerate(self.slots) if s is None]
-                if free:
-                    idx = random.choice(free)
-                    self.occupy(idx, "attacker")
-
         if any(s is None for s in self.slots):
             free = [i for i, s in enumerate(self.slots) if s is None]
             idx = random.choice(free)
-            self.occupy(idx, "honest")
+            if self.window_open and random.random() < 0.6:
+                self.occupy(idx, "attacker")
+            else:
+                self.occupy(idx, "honest")
 
         if self.window_open and not self.current_window_detected:
             occupied = sum(1 for s in self.slots if s is not None)
@@ -418,8 +413,9 @@ def animate_simulation(scenario_key: str, duration_s: float = 120, interval_ms: 
         interval=interval_ms, blit=False
     )
 
-    out_path = Path(__file__).parent.parent / "results" / f"anim_{scenario_key}.gif"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(__file__).parent.parent / "results" / "Demo"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"anim_{scenario_key}.gif"
     print(f"Sauvegarde de l'animation vers {out_path} ...")
     ani.save(str(out_path), writer="pillow", fps=20)
     print("Terminé.")
