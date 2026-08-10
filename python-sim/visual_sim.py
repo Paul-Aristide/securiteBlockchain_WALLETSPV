@@ -39,8 +39,8 @@ class ScenarioConfig:
     slots_affected_min: int         # slots min déconnectés par coupure
     slots_affected_max: int         # slots max déconnectés par coupure
     mean_reconnect_time: float      # temps moyen de reconnexion (s)
-    mobility_speed: float           # vitesse de déplacement du mobile (m/s, pour visu)
-    mobility_amplitude: float       # amplitude du mouvement (m, pour visu)
+    mobility_speed: float           # vitesse de déplacement du mobile (m/s)
+    mobility_amplitude: float       # amplitude du mouvement (m)
 
 
 SCENARIOS = {
@@ -55,28 +55,28 @@ SCENARIOS = {
     ),
     "pedestrian": ScenarioConfig(
         name="Piéton (<5 km/h)",
-        disconnect_rate=0.5,
+        disconnect_rate=30.0,
         slots_affected_min=0,
         slots_affected_max=3,
-        mean_reconnect_time=15.0,
+        mean_reconnect_time=8.0,
         mobility_speed=1.4,
         mobility_amplitude=2.0,
     ),
     "vehicular": ScenarioConfig(
         name="Véhicule (>30 km/h)",
-        disconnect_rate=3.0,
+        disconnect_rate=90.0,
         slots_affected_min=3,
         slots_affected_max=6,
-        mean_reconnect_time=25.0,
+        mean_reconnect_time=18.0,
         mobility_speed=8.33,
         mobility_amplitude=5.0,
     ),
     "degraded": ScenarioConfig(
         name="Zone instable",
-        disconnect_rate=8.0,
+        disconnect_rate=180.0,
         slots_affected_min=8,
         slots_affected_max=8,
-        mean_reconnect_time=40.0,
+        mean_reconnect_time=35.0,
         mobility_speed=0.0,
         mobility_amplitude=0.3,
     ),
@@ -95,23 +95,19 @@ class World:
     n_attacker: int = 6
     seed: int = 42
 
-    # Graphe
-    G: nx.Graph = field(default_factory=nx.Graph)
     wallet_node: str = "wallet"
     honest_nodes: list = field(default_factory=list)
     attacker_nodes: list = field(default_factory=list)
 
-    # Slots de connexion (None = libre, "honest" ou "attacker")
     slots: list = field(default_factory=list)
     slot_subnets: list = field(default_factory=list)
+    slot_affected: list = field(default_factory=list)
 
-    # Mobilité du wallet (position simulée)
     wallet_x: float = 0.0
     wallet_y: float = 0.0
     wallet_vx: float = 0.0
     wallet_vy: float = 0.0
 
-    # Métriques
     vulnerability_windows: list = field(default_factory=list)
     adverse_slot_seconds: float = 0.0
     total_slot_seconds: float = 0.0
@@ -124,23 +120,19 @@ class World:
     baseline_entropy: float = 0.0
     _last_update: float = 0.0
 
-    # Timeline pour l'animation
     time: float = 0.0
     pending_disconnect_at: float = 0.0
     pending_reconnect_at: float = 0.0
     in_reconnect: bool = False
+    affected_indices: list = field(default_factory=list)
 
     def __post_init__(self):
         random.seed(self.seed)
-        self.G.add_node(self.wallet_node, kind="wallet")
         self.honest_nodes = [f"honest_{i}" for i in range(self.n_honest)]
         self.attacker_nodes = [f"attacker_{i}" for i in range(self.n_attacker)]
-        for n in self.honest_nodes:
-            self.G.add_node(n, kind="honest")
-        for n in self.attacker_nodes:
-            self.G.add_node(n, kind="attacker")
         self.slots = ["honest"] * self.k_slots
         self.slot_subnets = [random.randrange(50) for _ in range(self.k_slots)]
+        self.slot_affected = [False] * self.k_slots
         self.baseline_entropy = self._entropy(self.slot_subnets)
         self._last_update = 0.0
         self.pending_disconnect_at = 0.0
@@ -161,6 +153,8 @@ class World:
 
     def _accrue(self):
         elapsed = self.time - self._last_update
+        if elapsed <= 0:
+            return
         occupied_by_attacker = sum(1 for s in self.slots if s == "attacker")
         occupied_total = sum(1 for s in self.slots if s is not None)
         self.adverse_slot_seconds += occupied_by_attacker * elapsed
@@ -170,6 +164,7 @@ class World:
     def occupy(self, index: int, who: str):
         self._accrue()
         self.slots[index] = who
+        self.slot_affected[index] = False
         if who == "attacker":
             self.slot_subnets[index] = random.randrange(2)
         else:
@@ -177,13 +172,14 @@ class World:
         if all(s == "attacker" for s in self.slots):
             self.eclipse_events += 1
 
-    def vacate_all(self):
+    def vacate_some(self, indices: list):
         self._accrue()
-        self.slots = [None] * self.k_slots
-        self.slot_subnets = [None] * self.k_slots
+        for i in indices:
+            self.slots[i] = None
+            self.slot_subnets[i] = None
+            self.slot_affected[i] = True
 
     def step(self, dt: float = 1.0):
-        """Avance la simulation de dt secondes."""
         self.time += dt
 
         if self.scenario.mobility_speed > 0 or self.scenario.mobility_amplitude > 0:
@@ -238,7 +234,14 @@ class World:
         self.window_open = True
         self.current_window_start = self.time
         self.current_window_detected = False
-        self.vacate_all()
+        n = random.randint(self.scenario.slots_affected_min,
+                           self.scenario.slots_affected_max)
+        if n > 0:
+            indices = random.sample(range(self.k_slots), n)
+            self.vacate_some(indices)
+            self.affected_indices = indices
+        else:
+            self.affected_indices = []
         self.in_reconnect = True
         self.pending_reconnect_at = self.time + random.expovariate(
             1.0 / self.scenario.mean_reconnect_time
@@ -252,6 +255,7 @@ class World:
         window_end = self.time
         self.vulnerability_windows.append(window_end - self.current_window_start)
         self.current_window_start = None
+        self.affected_indices = []
 
     def summary(self):
         n_win = len(self.vulnerability_windows)
@@ -280,7 +284,6 @@ class World:
 # ---------------------------------------------------------------------------
 
 def build_display_graph(world: World):
-    """Construit un graphe 2-layers : wallet + voisinage, positions spatiales."""
     G = nx.Graph()
     G.add_node(world.wallet_node, kind="wallet",
                pos=(world.wallet_x, world.wallet_y))
@@ -326,13 +329,14 @@ def animate_simulation(scenario_key: str, duration_s: float = 120, interval_ms: 
 
     ax_metrics.set_title("Métriques en temps réel")
     ax_metrics.set_xlim(0, duration_s)
-    ax_metrics.set_ylim(0, 1.0)
+    ax_metrics.set_ylim(0, 1.1)
     ax_metrics.set_xlabel("Temps (s)")
     ax_metrics.grid(True, alpha=0.3)
 
     times = []
     occ_hist = []
     ent_hist = []
+    affected_hist = []
 
     def init():
         return []
@@ -341,10 +345,12 @@ def animate_simulation(scenario_key: str, duration_s: float = 120, interval_ms: 
         dt = interval_ms / 1000.0
         world.step(dt)
         times.append(world.time)
-        occ = (sum(1 for s in world.slots if s == "attacker") / world.k_slots)
+        occ = sum(1 for s in world.slots if s == "attacker") / world.k_slots
         ent = world.current_entropy() / world.baseline_entropy if world.baseline_entropy > 0 else 0
+        n_affected = sum(1 for flag in world.slot_affected if flag)
         occ_hist.append(occ)
         ent_hist.append(ent)
+        affected_hist.append(n_affected)
 
         ax_net.clear()
         ax_net.set_aspect("equal")
@@ -386,9 +392,11 @@ def animate_simulation(scenario_key: str, duration_s: float = 120, interval_ms: 
         ax_metrics.legend(loc="upper right")
 
         summary = world.summary()
+        n_affected_now = sum(1 for flag in world.slot_affected if flag)
         textstr = (
             f"Temps: {world.time:.1f}s\n"
             f"Slots attaquant: {sum(1 for s in world.slots if s == 'attacker')}/{world.k_slots}\n"
+            f"Slots déconnectés: {n_affected_now}\n"
             f"Fenêtres vulnérabilité: {summary['n_vulnerability_windows']}\n"
             f"Événements éclipse: {world.eclipse_events}\n"
             f"Détection: {summary['detection_rate']:.0%}"
