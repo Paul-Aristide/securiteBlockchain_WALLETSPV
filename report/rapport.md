@@ -41,7 +41,7 @@ Détails d'implémentation : `python-sim/main.py`, `python-sim/sweep.py`.
 *(P(éclipse) = proportion de simulations avec au moins un événement
 d'éclipse complète, sur 10 répétitions par point)*
 
-Voir `results/p_eclipse_vs_rk.png`.
+Voir `results/metriques/p_eclipse_vs_rk.png`.
 
 **Lecture** : tant que l'attaquant contrôle moins d'adresses que de slots
 disponibles (`r < K`), l'éclipse complète est structurellement impossible,
@@ -74,7 +74,7 @@ Résultats du run de référence (K = 8, 10 répétitions, 6h simulées par poin
 | 4G véhicule | ~1.9 s | **348.2 s (~5.8 min)** |
 | Signal dégradé | ~1.9 s | **391.7 s (~6.5 min)** |
 
-Voir `results/propagation_delay_vs_rk.png`.
+Voir `results/metriques/propagation_delay_vs_rk.png`.
 
 **Lecture** : tant qu'aucune éclipse n'est possible, le délai reste au niveau
 de la latence réseau de base (~2s) quel que soit le scénario — la mobilité
@@ -128,8 +128,8 @@ donc pas robuste face à un adversaire qui investit dans la diversité d'IP.
 
 ### 3.5 Occupation adverse et fenêtres de vulnérabilité
 
-Voir `results/adverse_occupancy_vs_rk.png` et
-`results/vulnerability_window_by_scenario.png`.
+Voir `results/metriques/adverse_occupancy_vs_rk.png` et
+`results/metriques/vulnerability_window_by_scenario.png`.
 
 - Le taux d'occupation adverse moyen suit la même hiérarchie
   (`wired < pedestrian < vehicular ≈ degraded`), confirmant que ce n'est pas
@@ -242,7 +242,7 @@ pip install simpy networkx matplotlib pandas numpy
 bash ../scripts/run_experiments.sh
 ```
 
-Résultats regénérés dans `results/` : `sweep_results.csv` et les 3 graphiques
+Résultats regénérés dans `results/donnees/` : `sweep_results.csv` et les 3 graphiques
 cités ci-dessus.
 
 

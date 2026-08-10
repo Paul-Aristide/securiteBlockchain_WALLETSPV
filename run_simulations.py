@@ -38,7 +38,7 @@ def mode_sweep(args):
     run(
         f"python3 sweep.py --k {args.k} --r-values {' '.join(map(str, args.r_values))} "
         f"--duration {args.duration} --repetitions {args.repetitions} "
-        f"--out {RESULTS_DIR / 'sweep_results.csv'}",
+        f"--out {RESULTS_DIR / 'donnees' / 'sweep_results.csv'}",
         cwd=PYTHON_SIM_DIR,
     )
     run(
@@ -68,7 +68,7 @@ def mode_ns3(args):
 
 def mode_single(args):
     print(f"=== Scénario unique : {args.scenario} ===")
-    out = RESULTS_DIR / f"single_{args.scenario}.csv"
+    out = RESULTS_DIR / "donnees" / f"single_{args.scenario}.csv"
     run(
         f"python3 main.py --scenario {args.scenario} --duration {args.duration * 3600} "
         f"--k {args.k} --r {args.r} --out {out}",

@@ -1,5 +1,5 @@
 """
-Génère les graphiques principaux à partir de results/sweep_results.csv :
+Génère les graphiques principaux à partir de results/donnees/sweep_results.csv :
 
 1. P(éclipse) vs r/K, une courbe par scénario
 2. Taux d'occupation adverse moyen vs r/K, une courbe par scénario
@@ -8,7 +8,7 @@ Génère les graphiques principaux à partir de results/sweep_results.csv :
 5. Taux de détection (test entropie sous-réseaux) vs r/K
 
 Usage :
-    python3 plot_results.py --csv ../results/sweep_results.csv --outdir ../results
+    python3 plot_results.py --csv ../results/donnees/sweep_results.csv --outdir ../results/metriques
 """
 
 import argparse
@@ -112,7 +112,7 @@ def plot_vulnerability_window(df: pd.DataFrame, outdir: Path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", type=str, default="../results/sweep_results.csv")
+    parser.add_argument("--csv", type=str, default="../results/donnees/sweep_results.csv")
     parser.add_argument("--outdir", type=str, default="../results/metriques")
     args = parser.parse_args()
 

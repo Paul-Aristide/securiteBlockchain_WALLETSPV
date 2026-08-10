@@ -14,7 +14,7 @@ from main import SCENARIOS, run_scenario
 
 
 def run_sweep(k_slots=8, r_values=None, sim_duration_s=3600 * 6,
-              repetitions=10, out_path="../results/sweep_results.csv",
+              repetitions=10, out_path="../results/donnees/sweep_results.csv",
               block_interval_s=600):
     if r_values is None:
         r_values = [2, 4, 6, 8, 10, 12]
@@ -58,7 +58,7 @@ def main():
                          default=[2, 4, 6, 8, 10, 12])
     parser.add_argument("--duration", type=float, default=3600 * 6)
     parser.add_argument("--repetitions", type=int, default=10)
-    parser.add_argument("--out", type=str, default="../results/sweep_results.csv")
+    parser.add_argument("--out", type=str, default="../results/donnees/sweep_results.csv")
     args = parser.parse_args()
 
     run_sweep(

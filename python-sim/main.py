@@ -373,7 +373,7 @@ def run_scenario(scenario_key: str, k_slots=8, r_addresses=6,
 
 
 def run_all_scenarios(k_slots=8, r_addresses=6, sim_duration_s=3600 * 6,
-                       repetitions=5, out_path="../results/results.csv"):
+                        repetitions=5, out_path="../results/donnees/results.csv"):
     rows = []
     for scenario_key in SCENARIOS:
         for rep in range(repetitions):
@@ -418,7 +418,7 @@ def main():
                          help="Durée simulée en secondes")
     parser.add_argument("--repetitions", type=int, default=5,
                          help="Nombre de répétitions par scénario")
-    parser.add_argument("--out", type=str, default="../results/results.csv")
+    parser.add_argument("--out", type=str, default="../results/donnees/results.csv")
     args = parser.parse_args()
 
     if args.scenario == "all":

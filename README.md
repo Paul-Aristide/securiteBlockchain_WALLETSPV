@@ -24,14 +24,16 @@ Modélisation et simulation d'une attaque par éclipse sur wallet SPV en réseau
 │   ├── plot_results.py        # Graphiques pour campagne multi-run
 │   └── parse_ns3_results.py   # Extraction métriques depuis logs NS-3
 ├── results/
-│   ├── sweep_results.csv      # Résultats du sweep r/K (Python)
-│   ├── experiments.csv        # Campagne multi-scénarios (Python)
-│   ├── ns3_validation.csv     # Résultats validation NS-3
 │   ├── Demo/                  # Animations GIF par scénario
 │   │   ├── anim_stable.gif
 │   │   ├── anim_pedestrian.gif
 │   │   ├── anim_vehicular.gif
 │   │   └── anim_degraded.gif
+│   ├── donnees/               # Fichiers CSV (résultats bruts)
+│   │   ├── sweep_results.csv
+│   │   ├── experiments.csv
+│   │   ├── ns3_validation.csv
+│   │   └── results.csv
 │   └── metriques/             # Graphiques PNG générés
 │       ├── p_eclipse_vs_rk.png
 │       ├── adverse_occupancy_vs_rk.png
@@ -156,9 +158,7 @@ Génère des logs de handover LTE pour les scénarios piéton et véhicule, puis
 bash scripts/ns3_validate.sh
 ```
 
-Cela produit dans `results/` :
-- `ns3_pedestrian.log` — Log NS-3 pour 1.4 m/s
-- `ns3_vehicular.log` — Log NS-3 pour 8.33 m/s
+Cela produit dans `results/donnees/` :
 - `ns3_validation.csv` — Taux de handover extraits
 
 ### Extraction manuelle depuis logs NS-3
@@ -169,7 +169,7 @@ Si vous avez déjà des logs NS-3 :
 python3 scripts/parse_ns3_results.py \
     --log pedestrian:/path/to/pedestrian.log:1.4 \
     --log vehicular:/path/to/vehicular.log:8.33 \
-    --out results/ns3_validation.csv
+    --out results/donnees/ns3_validation.csv
 ```
 
 ## Métriques simulées

@@ -45,9 +45,9 @@ echo "=== Extraction des métriques depuis les logs NS-3 ==="
 python3 "$PARSE_SCRIPT" \
     --log pedestrian:"$RESULTS_DIR/ns3_pedestrian.log":$PEDESTRIAN_SPEED \
     --log vehicular:"$RESULTS_DIR/ns3_vehicular.log":$VEHICULAR_SPEED \
-    --out "$RESULTS_DIR/ns3_validation.csv"
+    --out "$RESULTS_DIR/donnees/ns3_validation.csv"
 
 echo ""
 echo "=== Terminé ==="
 echo "Logs NS-3   : $RESULTS_DIR/ns3_pedestrian.log, $RESULTS_DIR/ns3_vehicular.log"
-echo "CSV résultats: $RESULTS_DIR/ns3_validation.csv"
+echo "CSV résultats: $RESULTS_DIR/donnees/ns3_validation.csv"

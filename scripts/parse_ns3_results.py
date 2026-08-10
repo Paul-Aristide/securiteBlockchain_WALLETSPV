@@ -11,7 +11,7 @@ Usage :
     python3 parse_ns3_results.py \
         --log pedestrian:/tmp/out_pedestrian.log:1.4 \
         --log vehicular:/tmp/out_vehicular.log:8.33 \
-        --out ../results/ns3_validation.csv
+        --out ../results/donnees/ns3_validation.csv
 """
 
 import argparse
@@ -39,7 +39,7 @@ def main():
         "--log", action="append", required=True,
         help="Format label:chemin_log:vitesse_m_s (répétable)"
     )
-    parser.add_argument("--out", type=str, default="../results/ns3_validation.csv")
+    parser.add_argument("--out", type=str, default="../results/donnees/ns3_validation.csv")
     parser.add_argument(
         "--handover-distance-m", type=float, default=755.0,
         help="Distance représentative entre deux handovers, pour convertir "
