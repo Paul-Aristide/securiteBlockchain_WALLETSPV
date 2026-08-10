@@ -3,42 +3,37 @@
 # À exécuter depuis la racine du repo :
 #   bash scripts/run_experiments.sh
 #
-# Pour inclure la validation NS-3 (optionnel, beaucoup plus long) :
-#   NS3_VALIDATE=1 bash scripts/run_experiments.sh
+# Options :
+#   VISUAL=1          Inclut les animations GIF (visual_sim.py)
+#   NS3_VALIDATE=1    Inclut la validation NS-3 (handovers LTE)
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-PYTHON_SIM_DIR="$PROJECT_ROOT/python-sim"
-RESULTS_DIR="$PROJECT_ROOT/results"
 
-mkdir -p "$RESULTS_DIR"
+mkdir -p "$PROJECT_ROOT/results"
 
-cd "$PYTHON_SIM_DIR"
+echo "=== Pipeline principal (sweep r/K + graphiques) ==="
+python3 "$PROJECT_ROOT/run_simulations.py" --mode sweep
 
-echo "== Sweep r/K sur tous les scénarios (Python/SimPy) =="
-python3 sweep.py \
-  --k 8 \
-  --r-values 2 4 6 8 10 12 \
-  --duration 21600 \
-  --repetitions 10 \
-  --out ../results/sweep_results.csv
-
-echo ""
-echo "== Génération des graphiques Python =="
-python3 plot_results.py \
-  --csv ../results/sweep_results.csv \
-  --outdir ../results
+if [ "${VISUAL:-0}" = "1" ]; then
+    echo ""
+    echo "=== Simulations visuelles (GIF) ==="
+    python3 "$PROJECT_ROOT/run_simulations.py" --mode visual
+else
+    echo ""
+    echo "=== Animations GIF ignorées (VISUAL=1 pour les exécuter) ==="
+fi
 
 if [ "${NS3_VALIDATE:-0}" = "1" ]; then
     echo ""
-    echo "== Validation NS-3 (optionnel) =="
-    bash "$SCRIPT_DIR/ns3_validate.sh"
+    echo "=== Validation NS-3 ==="
+    python3 "$PROJECT_ROOT/run_simulations.py" --mode ns3
 else
     echo ""
-    echo "== Validation NS-3 ignorée (définir NS3_VALIDATE=1 pour l'exécuter) =="
+    echo "=== Validation NS-3 ignorée (NS3_VALIDATE=1 pour l'exécuter) ==="
 fi
 
 echo ""
-echo "Terminé. Résultats et graphiques dans results/"
+echo "Terminé. Résultats dans results/"

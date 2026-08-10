@@ -6,18 +6,20 @@ Modélisation et simulation d'une attaque par éclipse sur wallet SPV en réseau
 
 ```
 ├── README.md                  # Ce fichier
+├── run_simulations.py         # Lanceur unifié (menu interactif + CLI)
 ├── docs/
 │   ├── enonce.md              # Énoncé du projet (deadline 08/08/2026)
 │   ├── notes.md               # Notes de recherche
 │   └── bibliographie.md       # Références bibliographiques
-├── python-sim/                # Prototype SimPy (prioritaire)
-│   ├── main.py                # Simulation à événements discrets
+├── python-sim/                # Simulation principale (SimPy + visualisation)
+│   ├── main.py                # Simulation à événements discrets (métriques CSV)
+│   ├── visual_sim.py          # Simulation visuelle animée (graphe NetworkX + GIF)
 │   ├── sweep.py               # Balayage de paramètres r/K
-│   └── plot_results.py        # Génération des graphiques
+│   └── plot_results.py        # Génération des graphiques statiques
 ├── ns3/                       # Validation optionnelle NS-3
 │   └── ns-3-dev/              # Source NS-3 (exemple LTE handover)
 ├── scripts/
-│   ├── run_experiments.sh     # Campagne complète Python + graphs
+│   ├── run_experiments.sh     # Pipeline bash (sweep + visual + NS-3 via env vars)
 │   ├── ns3_validate.sh        # Validation NS-3 (handovers LTE)
 │   ├── plot_results.py        # Graphiques pour campagne multi-run
 │   └── parse_ns3_results.py   # Extraction métriques depuis logs NS-3
@@ -25,6 +27,7 @@ Modélisation et simulation d'une attaque par éclipse sur wallet SPV en réseau
 │   ├── sweep_results.csv      # Résultats du sweep r/K (Python)
 │   ├── experiments.csv        # Campagne multi-scénarios (Python)
 │   ├── ns3_validation.csv     # Résultats validation NS-3
+│   ├── anim_*.gif             # Animations visuelles par scénario
 │   └── *.png                  # Graphiques générés
 └── report/
     └── rapport.md             # Rapport final
@@ -39,6 +42,8 @@ cd python-sim
 pip install simpy networkx matplotlib pandas numpy seaborn
 ```
 
+> La simulation visuelle nécessite `networkx` et `matplotlib` en plus des dépendances SimPy.
+
 ### Partie NS-3 (optionnelle, validation)
 
 ```bash
@@ -47,25 +52,87 @@ cd ns3/ns-3-dev
 ./ns3 build lena-x2-handover-measures
 ```
 
+## Architecture du workflow
+
+**NS-3 ≠ simulation de l'attaque.** NS-3 est utilisé uniquement pour **valider les taux de coupure** (handovers LTE) qui alimentent ensuite la simulation Python principale.
+
+```
+NS-3 (couche réseau mobile)
+  └─ mesure les handovers (piéton/véhicule)
+       ↓ taux de coupure (handovers/heure)
+Python SimPy (couche blockchain + attaque)
+  └─ utilise ces taux pour simuler l'éclipse
+       ├─ main.py          → métriques quantitatives (CSV)
+       ├─ sweep.py         → balayage paramétrique r/K
+       ├─ plot_results.py  → graphiques statiques
+       └─ visual_sim.py    → visualisation dynamique (graphe animé)
+```
+
 ## Exécution
 
-### Pipeline principal (Python)
+### Lanceur unifié (recommandé)
 
-Lance la campagne complète : sweep de paramètres + génération des graphiques.
+Le script `run_simulations.py` propose un **menu interactif** et une **CLI** pour exécuter exactement la simulation que vous voulez observer.
 
 ```bash
+# Menu interactif
+python3 run_simulations.py
+
+# CLI directe
+python3 run_simulations.py --mode visual --scenarios stable pedestrian vehicular degraded
+python3 run_simulations.py --mode sweep --k 8 --r-values 2 4 6 8 10 12 --duration 21600
+python3 run_simulations.py --mode single --scenario 4g_vehicular --k 8 --r 10
+python3 run_simulations.py --mode all --ns3
+```
+
+**Modes disponibles** :
+
+| Mode | Ce qu'il fait |
+|---|---|
+| `sweep` | Sweep r/K + graphiques statiques (CSV + PNG) |
+| `visual` | Animations GIF pour les scénarios choisis |
+| `ns3` | Validation NS-3 (handovers LTE) |
+| `single` | Scénario unique → CSV métriques |
+| `all` | Sweep + visual (et `--ns3` pour ajouter NS-3) |
+
+### Pipeline bash (alternatif)
+
+```bash
+# Sweep + graphiques uniquement
 bash scripts/run_experiments.sh
+
+# Avec animations GIF
+VISUAL=1 bash scripts/run_experiments.sh
+
+# Avec validation NS-3
+NS3_VALIDATE=1 bash scripts/run_experiments.sh
+
+# Tout ensemble
+VISUAL=1 NS3_VALIDATE=1 bash scripts/run_experiments.sh
+```
+
+### Simulation visuelle dynamique (graphe animé)
+
+Lance une animation matplotlib montrant le réseau P2P en temps réel et sauvegarde un GIF.
+
+```bash
+cd python-sim
+python3 visual_sim.py --scenario degraded --duration 120
 ```
 
 Cela produit dans `results/` :
-- `sweep_results.csv` — 240 runs (4 scénarios × 6 valeurs de r × 10 répétitions)
-- `p_eclipse_vs_rk.png` — Probabilité d'éclipse vs r/K
-- `adverse_occupancy_vs_rk.png` — Occupation adverse vs r/K
-- `vulnerability_window_by_scenario.png` — Fenêtres de vulnérabilité par scénario
-- `propagation_delay_vs_rk.png` — Délai de propagation vs r/K
-- `detection_rate_vs_rk.png` — Taux de détection par entropie vs r/K
+- `anim_stable.gif`, `anim_pedestrian.gif`, `anim_vehicular.gif`, `anim_degraded.gif`
 
-### Lancement d'un scénario unique
+**Comportement des 4 scénarios visuels** :
+
+| Scénario | Mobilité | Déconnexions | Reconnexion | Observation visuelle |
+|---|---|---|---|---|
+| `stable` | Aucune | Aucune | N/A | Point SPV immobile, graphe figé, métriques à zéro |
+| `pedestrian` | Lente (1.4 m/s) | 0–3 slots sur 8 | Rapide (~15 s) | Léger mouvement, coupures partielles |
+| `vehicular` | Rapide (8.33 m/s) | 3–6 slots sur 8 | Moyenne (~25 s) | Mouvement ample, coupures plus larges |
+| `degraded` | Nulle (tremblement) | 8 slots systématiques | Lente (~40 s) | Point quasi immobile, coupures totales fréquentes |
+
+### Lancement d'un scénario unique (métriques CSV)
 
 ```bash
 cd python-sim
@@ -119,10 +186,10 @@ Toutes les simulations utilisent des seeds déterministes (`random.seed(rep)`). 
 
 ```bash
 # Reproduire exactement les résultats du rapport
-cd python-sim
-python3 sweep.py --k 8 --r-values 2 4 6 8 10 12 --duration 21600 --repetitions 10 --out ../results/sweep_results.csv
-cd ..
-python3 scripts/plot_results.py --csv results/sweep_results.csv --outdir results
+python3 run_simulations.py --mode sweep --k 8 --r-values 2 4 6 8 10 12 --duration 21600 --repetitions 10
+
+# Générer les animations visuelles
+VISUAL=1 python3 run_simulations.py --mode visual
 ```
 
 ## Limites
